@@ -1,0 +1,148 @@
+/* Liru website. One style file for all three pages.
+   No scripts, no tracking, no cookies, nothing loaded from another server.
+   Fonts are local files in fonts/ (Outfit and Unbounded, SIL Open Font License 1.1). */
+
+@font-face{font-family:"Outfit";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Outfit-Regular.ttf) format("truetype")}
+@font-face{font-family:"Outfit";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/Outfit-Medium.ttf) format("truetype")}
+@font-face{font-family:"Outfit";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/Outfit-SemiBold.ttf) format("truetype")}
+@font-face{font-family:"Outfit";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Outfit-Bold.ttf) format("truetype")}
+@font-face{font-family:"Unbounded";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Unbounded-Bold.ttf) format("truetype")}
+
+:root{
+  /* the approved Liru look, same values as the app */
+  --page:#0A0910; --screen:#0F0E15; --surface:#1A1824; --raised:#262332;
+  --line:#2E2B3D; --line-strong:#45415A;
+  --ink:#FFFFFF; --muted:#A7A3B8; --faint:#6F6B85;
+  --lift:#A98BFF; --lift-bg:#251C45; --lift-fill:#7C4DFF;
+  --run:#7DF2B0; --run-bg:#15302A;
+  --careful:#FFC857;
+  --cta:#FFFFFF; --cta-ink:#0F0E15;
+  --radius:24px;
+  --text:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --title:"Unbounded","Outfit",system-ui,sans-serif;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--screen);color:var(--ink);font:400 17px/1.55 var(--text);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+p{margin:0 0 1em}
+h1,h2{text-wrap:balance}
+ul{margin:0;padding:0}
+
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------- top bar ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px}
+.brand{display:flex;align-items:center;gap:6px;text-decoration:none}
+.brand .mark{width:36px;height:36px}
+.brand .word{height:21px;width:auto}
+.top .link{font-weight:500;font-size:16px;text-decoration:none;color:var(--ink);border:1px solid var(--line-strong);border-radius:999px;padding:9px 18px;white-space:nowrap}
+.top .link:hover{border-color:var(--ink)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:999px;background:var(--cta);color:var(--cta-ink);font:600 18px/1 var(--text);text-decoration:none;cursor:pointer}
+.btn:hover{background:#ECEAF5}
+.btn[aria-disabled="true"]{cursor:default}
+.btn[aria-disabled="true"]:hover{background:var(--cta)}
+
+/* ---------- landing: first view ---------- */
+.hero{position:relative;padding-top:40px;padding-bottom:72px;display:grid;gap:48px;align-items:center}
+.hero h1{font:700 clamp(34px,11.6vw,66px)/1.04 var(--title);letter-spacing:-.035em;margin:0 0 24px}
+.hero h1 span{display:block}
+.hero h1 .lift{color:var(--lift)}
+.hero h1 .run{color:var(--run)}
+.hero .lead{font-size:19px;line-height:1.5;color:var(--muted);max-width:34em;margin-bottom:32px}
+.hero .under{margin:16px 0 0;font-size:15px;color:var(--faint)}
+.hero .text{position:relative;z-index:1}
+.hero .bgmark{position:absolute;z-index:0;right:-150px;top:-70px;width:520px;height:520px;opacity:.07;pointer-events:none}
+
+/* the example week */
+.week{position:relative;z-index:1;background:var(--surface);border-radius:var(--radius);padding:22px 20px 20px;max-width:440px;width:100%}
+.week .cap{font-size:15px;font-weight:500;color:var(--muted);margin:0 4px 14px}
+.week ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.week li{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:8px}
+.week .d{font-size:15px;font-weight:500;color:var(--faint);padding-left:4px}
+.week .w{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:16px;font-weight:600;font-size:17px}
+.week .w svg{width:22px;height:22px;flex:none}
+.week .w.lift{background:var(--lift-bg);color:var(--lift)}
+.week .w.run{background:var(--run-bg);color:var(--run)}
+.week .w.rest{color:var(--faint);font-weight:500;border:1px dashed var(--line)}
+.week .foot{margin:16px 4px 0;font-size:15px;line-height:1.45;color:var(--muted)}
+
+/* ---------- landing: what Liru does ---------- */
+.what{border-top:1px solid var(--line)}
+.what .row{display:grid;gap:16px;padding:40px 0;border-bottom:1px solid var(--line)}
+.what h2{font:700 clamp(22px,5.6vw,28px)/1.15 var(--title);letter-spacing:-.035em;margin:0}
+.pts{list-style:none;display:grid;gap:14px}
+.pts li{position:relative;padding-left:22px;color:var(--muted);font-size:18px;line-height:1.5}
+.pts li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--line-strong)}
+.pts li.lift::before{background:var(--lift)}
+.pts li.run::before{background:var(--run)}
+.pts b{font-weight:600;color:var(--ink)}
+
+/* ---------- landing: brand line ---------- */
+.fit{padding-top:88px;padding-bottom:88px;text-align:center}
+.fit h2{font:700 clamp(28px,8vw,56px)/1.08 var(--title);letter-spacing:-.035em;margin:0 auto 24px;max-width:13em}
+.fit p{color:var(--muted);font-size:19px;max-width:30em;margin:0 auto}
+
+/* ---------- landing: privacy card ---------- */
+.private{background:var(--surface);border-radius:var(--radius);padding:32px 24px;display:grid;gap:20px}
+.private h2{font:700 clamp(22px,5.6vw,28px)/1.15 var(--title);letter-spacing:-.035em;margin:0}
+.more{font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:5px}
+.more:hover{text-decoration-color:var(--ink)}
+
+/* ---------- landing: join the beta ---------- */
+.beta{position:relative;overflow:hidden;background:var(--lift-fill);border-radius:var(--radius);padding:40px 24px 44px;margin-top:24px}
+.beta h2{font:700 clamp(28px,7.4vw,44px)/1.08 var(--title);letter-spacing:-.035em;margin:0 0 16px}
+.beta p{font-size:19px;line-height:1.5;max-width:27em;margin-bottom:28px}
+.beta .in{position:relative;z-index:1}
+.beta .bgmark{position:absolute;right:-64px;bottom:-84px;width:220px;height:220px;opacity:.22;pointer-events:none}
+
+.beta .soon{margin:14px 0 0;font-size:14px}
+/* ---------- foot ---------- */
+.foot-wrap{padding-top:56px;padding-bottom:48px}
+.footer{border-top:1px solid var(--line);padding-top:28px;display:grid;gap:20px}
+.footer .note{color:var(--faint);font-size:15px;line-height:1.5;max-width:40em;margin:0}
+.footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.footer nav a{color:var(--muted);font-weight:500;font-size:16px;text-decoration:none;padding:6px 0}
+.footer nav a:hover,.footer nav a[aria-current="page"]{color:var(--ink)}
+
+/* ---------- text pages: privacy and health note ---------- */
+.doc{max-width:720px;padding-top:32px;padding-bottom:24px}
+.doc h1{font:700 clamp(30px,8.4vw,48px)/1.08 var(--title);letter-spacing:-.035em;margin:0 0 20px}
+.doc .lead{font-size:20px;line-height:1.5;color:var(--muted);margin-bottom:8px}
+.doc h2{font:600 22px/1.25 var(--text);margin:44px 0 12px}
+.doc p,.doc li{color:#D8D5E4}
+.doc strong{color:var(--ink);font-weight:600}
+.doc ul{padding-left:22px;margin:0 0 1em;display:grid;gap:8px}
+.doc li::marker{color:var(--faint)}
+.doc .box{background:var(--surface);border-radius:var(--radius);padding:22px 22px 8px}
+.doc .box ul{margin-bottom:14px}
+
+
+/* ---------- computer ---------- */
+@media (min-width:900px){
+  .wrap{padding-left:40px;padding-right:40px}
+  .top{padding-top:28px;padding-bottom:28px}
+  .hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;padding-top:56px;padding-bottom:104px}
+  .hero .lead{font-size:21px}
+  .week{justify-self:end}
+  .hero .bgmark{display:none}
+  .what .row{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;padding:56px 0}
+  .fit{padding-top:136px;padding-bottom:136px}
+  .private{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;padding:48px}
+  .private .more{grid-column:2}
+  .beta{padding:64px 48px}
+  .beta .bgmark{right:-40px;bottom:-190px;width:560px;height:560px}
+  .doc{padding-top:48px}
+}
+
+@media print{
+  body{background:#fff;color:#000}
+  .top .link,.beta,.hero .bgmark{display:none}
+  .doc p,.doc li,.doc .lead{color:#000}
+}
